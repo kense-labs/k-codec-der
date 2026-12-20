@@ -40,7 +40,7 @@ fn decode_der(buf: const u8[:], out: DerElement&) -> i64 {
             return 2;
         }
         for i in n {
-            vlen = (vlen << 8) | (buf[2 + i] as i64);
+            vlen = (vlen << 8) | (buf[2 + i]);
         }
         if n == 1 && vlen < 128 {
             return 2;
