@@ -1,7 +1,7 @@
 namespace codec_der;
 
 import std;
-import .internal.core;
+import .internal.codec_der_core;
 
 struct DerElement {
     tag:     u8  = 0,
@@ -50,7 +50,7 @@ fn decode_der(buf: const u8[:], out: DerElement&) -> i64 {
     if off + vlen != buf.len {
         return 3;
     }
-    if tag == 0x02 && !core::is_valid_der_int_body(buf[off..off + vlen]) {
+    if tag == 0x02 && !codec_der_core::is_valid_der_int_body(buf[off..off + vlen]) {
         return 4;
     }
     out = DerElement { tag: tag, val_off: off, val_len: vlen };

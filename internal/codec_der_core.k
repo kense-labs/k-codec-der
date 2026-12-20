@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_der_core;
 
 import std;
 
