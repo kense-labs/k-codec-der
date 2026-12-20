@@ -1,6 +1,6 @@
 # k-codec-der
 
-K0271 · 规范编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0271 · 规范编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 严格 ASN.1 DER 规范解码器，拒绝不定长 0x80、非最短长度编码、冗余前导零与尾随多余字节。
 
@@ -11,7 +11,7 @@ K0271 · 规范编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_der;`：
 
 ```sh
-k add kense-labs/k-codec-der --version "^0.1.0"
+k add kense-labs/k-codec-der --version "^0.1.1"
 k lock
 k audit
 ```
