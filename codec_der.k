@@ -9,7 +9,7 @@ struct DerElement {
     val_len: i64 = 0,
 }
 
-fn der_diagnostic(rc: i64) -> const u8[:] {
+inline fn der_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "indefinite_length_forbidden"; }
     if rc == 2 { return "non_canonical_length"; }
@@ -17,7 +17,7 @@ fn der_diagnostic(rc: i64) -> const u8[:] {
     return "non_canonical_integer";
 }
 
-fn decode_der(buf: const u8[:], out: DerElement&) -> i64 {
+inline fn decode_der(buf: const u8[:], out: DerElement&) -> i64 {
     out = DerElement { .. };
     if buf.len < 2 {
         return 3;
@@ -50,7 +50,7 @@ fn decode_der(buf: const u8[:], out: DerElement&) -> i64 {
     if off + vlen != buf.len {
         return 3;
     }
-    if tag == 0x02 && !codec_der_core::is_valid_der_int_body(buf[off..off + vlen]) {
+    if tag == 0x02 && !codec_der_core::is_valid_der_int_body(codec_der_core::_k_sub(buf[..], off, off + vlen)) {
         return 4;
     }
     out = DerElement { tag: tag, val_off: off, val_len: vlen };
