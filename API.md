@@ -3,8 +3,12 @@
 建议导入名为 `codec_der`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_der(input, options) -> Result
-der_diagnostic(error) -> Diagnostic
+decode_der(buf: const u8[:], out: DerElement&) -> i64
+decode_der_at(buf: const u8[:], offset: i64, out: DerElement&, next_off: i64&) -> i64
+encode_der_tlv(tag: u8, val: const u8[:], out: u8[>..]&) -> bool
+encode_der_int(val: i64, out: u8[>..]&)
+decode_der_int(buf: const u8[:], out: i64&) -> i64
+der_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

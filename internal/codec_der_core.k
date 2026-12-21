@@ -2,22 +2,23 @@ namespace codec_der_core;
 
 import std;
 
-inline fn _k_sub(b: const u8[:], a: i64, c: i64) -> const u8[:] {
-    let lo = if a < 0 { 0 } else if a > b.len { b.len } else { a };
-    let hi = if c < lo { lo } else if c > b.len { b.len } else { c };
-    return b[lo..hi];
-}
-inline fn is_valid_der_int_body(body: const u8[:]) -> bool {
-    if body.len == 0 {
+inline fn is_valid_der_int_at(buf: const u8[:], off: i64, vlen: i64) -> bool {
+    if vlen <= 0 {
         return false;
     }
-    if body.len > 1 {
-        if body[0] == 0x00 && (body[1] & 0x80) == 0 {
+    if vlen > 1 {
+        let b0 = buf[off];
+        let b1 = buf[off + 1];
+        if b0 == 0x00 && (b1 & 0x80) == 0 {
             return false;
         }
-        if body[0] == 0xff && (body[1] & 0x80) != 0 {
+        if b0 == 0xff && (b1 & 0x80) != 0 {
             return false;
         }
     }
     return true;
+}
+
+inline fn is_valid_der_int_body(body: const u8[:]) -> bool {
+    return is_valid_der_int_at(body, 0, body.len);
 }

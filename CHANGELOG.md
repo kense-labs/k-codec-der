@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-der` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `decode_der_at`, `encode_der_tlv`, `encode_der_int`, and `decode_der_int` for full canonical DER TLV and signed integer encoding/decoding.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

@@ -38,5 +38,27 @@ fn main() {
     assert(codec_der::decode_der(neg_pad, el) == 4);
     assert(codec_der::der_diagnostic(3) == "length_mismatch_or_trailing");
     assert(codec_der::der_diagnostic(4) == "non_canonical_integer");
+    assert(codec_der::der_diagnostic(5) == "integer_overflow_or_wrong_tag");
+
+    // encode_der_tlv + decode_der_at
+    var seq: u8[>..] = [];
+    let p1: u8[2] = [0xde, 0xad];
+    let p2: u8[3] = [0xbe, 0xef, 0x01];
+    assert(codec_der::encode_der_tlv(0x04, p1, seq));
+    assert(codec_der::encode_der_tlv(0x04, p2, seq));
+    var next_off: i64 = 0;
+    assert(codec_der::decode_der_at(seq[..], 0, el, next_off) == 0 && el.val_len == 2 && next_off == 4);
+    assert(codec_der::decode_der_at(seq[..], next_off, el, next_off) == 0 && el.val_len == 3 && next_off == 9);
+
+    // encode_der_int + decode_der_int round-trips
+    let vals: i64[7] = [0, 1, -1, 127, 128, -128, -129];
+    for i in 7 {
+        var ibuf: u8[>..] = [];
+        codec_der::encode_der_int(vals[i], ibuf);
+        var dec: i64 = 0;
+        assert(codec_der::decode_der_int(ibuf[..], dec) == 0 && dec == vals[i]);
+    }
+    var wrong_tag: i64 = 0;
+    assert(codec_der::decode_der_int(l128[..], wrong_tag) == 5);
     print("E2E OK");
 }
