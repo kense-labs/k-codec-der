@@ -2,7 +2,14 @@
   "scope": "严格 ASN.1 DER 规范解码器，拒绝不定长 0x80、非最短长度编码、冗余前导零与尾随多余字节。",
   "domain": "覆盖短长度、长长度最小编码、非最小长长度（如 0x81 0x05）、不定长 0x80 与尾随垃圾共 32 组样本。",
   "mutant": [
-    "if n == 1 && vlen < 128 {",
-    "if n == 1 && vlen < 0 {"
-  ]
+    "if vlen < 128 {",
+    "if vlen < 0 {"
+  ],
+  "verifiedBounds": {
+    "full": 39,
+    "prefix": 38,
+    "previousFull": 32,
+    "previousSource": "74efd1adf0c503fae72549a31c0bdf30a811d630",
+    "preservedRowsSha256": "acb1edf203860785398b4e9e6380ca97e3dc33d0fc96b87f8a4cdea94c0bd853"
+  }
 }
